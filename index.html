@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>Октябрь · тест v42 (внутренний)</title>
+<title>Сбер · тест v42 (внутренний)</title>
 <style>
 @font-face{font-family:"SB Sans Display";src:url(f/sbd-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"SB Sans Text";src:url(f/sbt-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -27,22 +27,32 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 .meta{color:var(--mut);font-size:13px;margin:8px 0 0}
 .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;margin-left:auto;align-self:center}
 </style></head><body><main>
-<h1>Октябрь 15 с · тест v42 (внутренний показ)</h1>
-<p class="sub">Только для Гео. Правки с 11-й секунды: кольцо разворачивает текст полным оборотом, текст проявляется через искры, в конце кольцо распадается до шума. Клавиши: пробел — пауза, ←/→ — кадр, Shift+←/→ — 5 кадров, ↑/↓ — секунда.</p>
+<h1>Октябрь 15 с · тест v42 · Башня (внутренний показ)</h1>
+<p class="sub">Только для Гео, не релиз. Октябрь v42: правки с 12-й секунды — кольцо разворачивает текст полным оборотом, текст проявляется через искры, в конце кольцо распадается до шума. Перемотка под каждым видео; клавиши: пробел — пауза, ←/→ — секунда, «,» и «.» — 5 кадров.</p>
 
 <section data-player="oktyabr">
-<h2>Октябрь <small>3232×288 · 30 к/с · 15 с · версия 42 (тест)</small></h2>
+<h2>Октябрь <small>3232×288 · 30 к/с · 15 с · версия 42 (тест 3)</small></h2>
 <div class="stage wide"><video playsinline muted loop autoplay preload="auto"></video></div>
 <div class="ctl"></div>
 <p class="meta">Вариант B, 15 секунд: кадр с кольцом объединён с финальным пэкшотом, в конце «Сбер» текстом без логотипа, кольцо переезжает без остановки, за слоганом летят точки, график рассыпается в кольцо плавнее, в левом нижнем углу строка о рекламодателе. Клик по кадру — пауза; на узком экране ленту можно прокручивать вбок.</p>
 </section>
 
+<section data-player="bashnya">
+<h2>Башня Останкино <small>532×880 · 30 к/с · версия 13.4</small></h2>
+<div class="bar">
+  <div class="seg" data-k="view"><button data-v="zdanie" aria-pressed="true">На здании</button><button data-v="plosko">Плоско</button></div>
+</div>
+<div class="stage"><video playsinline muted loop autoplay preload="auto" controls></video></div>
+<div class="ctl"></div>
+<p class="meta">Плоско — файл для экрана: верх 432×450, низ 532×430; в начале плавно из чёрного, в конце в чёрный. На здании — вид башни с улицы.</p>
+</section>
+
 </main>
 <script>
-const V='?v=42t2';
+const V='?v=42c';
 const SRC={
- oktyabr:s=>'v/oktyabr_15s.mp4',
- bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica.mp4':'v/bashnya.mp4',
+ oktyabr:s=>'v/oktyabr_v42c.mp4',
+ bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica_v13_4.mp4':'v/bashnya_v13_4.mp4',
  };
 document.querySelectorAll('[data-player]').forEach(sec=>{
   const id=sec.dataset.player, v=sec.querySelector('video:not([data-flat])'), fl=sec.querySelector('video[data-flat]'), stage=sec.querySelector('.stage'), ctl=sec.querySelector('.ctl');
@@ -55,8 +65,7 @@ document.querySelectorAll('[data-player]').forEach(sec=>{
   btn('◀ кадр',()=>{v.pause();v.currentTime=Math.max(0,v.currentTime-F)},'Кадр назад');
   btn('кадр ▶',()=>{v.pause();v.currentTime=Math.min(v.duration,v.currentTime+F)},'Кадр вперёд');
   const jmp=d=>{v.pause();v.currentTime=Math.min(Math.max(0,v.currentTime+d),v.duration-0.001)};
-  btn('−5 кадров',()=>jmp(-5*F),'5 кадров назад (Shift+←)'); btn('+5 кадров',()=>jmp(5*F),'5 кадров вперёд (Shift+→)');
-  btn('−1 с',()=>jmp(-1),'Секунда назад (↓)'); btn('+1 с',()=>jmp(1),'Секунда вперёд (↑)');
+  btn('−1 с',()=>jmp(-1),'Секунда назад (←)'); btn('−5 кадров',()=>jmp(-5*F),'5 кадров назад (,)'); btn('+5 кадров',()=>jmp(5*F),'5 кадров вперёд (.)'); btn('+1 с',()=>jmp(1),'Секунда вперёд (→)');
   const sl=btn('0,5×',()=>{v.playbackRate=v.playbackRate===1?0.5:1;sl.setAttribute('aria-pressed',v.playbackRate!==1)},'Скорость 0,5×');
   btn('⛶ Во весь экран',()=>{(stage.requestFullscreen||stage.webkitRequestFullscreen||v.webkitEnterFullscreen).call(stage.requestFullscreen?stage:v)},'Полный экран');
   const tm=document.createElement('span');tm.className='t';ctl.appendChild(tm);
@@ -66,6 +75,6 @@ document.querySelectorAll('[data-player]').forEach(sec=>{
 });
 document.addEventListener('keydown',e=>{const v=[...document.querySelectorAll('video')].find(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});if(!v)return;
   if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause()} const J=d=>{e.preventDefault();v.pause();v.currentTime=Math.min(Math.max(0,v.currentTime+d),v.duration-0.001)};
-  if(e.key==='ArrowRight')J((e.shiftKey?5:1)/30); if(e.key==='ArrowLeft')J(-(e.shiftKey?5:1)/30); if(e.key==='ArrowUp')J(1); if(e.key==='ArrowDown')J(-1);});
+  if(e.key==='ArrowRight')J(1); if(e.key==='ArrowLeft')J(-1); if(e.key==='.'||e.key==='ю'||e.code==='Period')J(5/30); if(e.key===','||e.key==='б'||e.code==='Comma')J(-5/30);});
 </script>
 </body></html>
